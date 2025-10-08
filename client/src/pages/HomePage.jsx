@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import CategoryPage from "./Category";
-import RestaurantPage from "./Product";
-import RestaurantGridPage from "./Products";
 import Product from "./Product";
-import Products from "./Products";
+
 
 
 const HomePage = () => {

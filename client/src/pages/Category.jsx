@@ -49,7 +49,7 @@ const CategoryPage = ({ activeCategoryId, setActiveCategoryId }) => {
     }, []);
 
     return (
-        <div className="mx-auto max-w-7xl px-4 py-6 pt-[5rem] border-b border-gray-200">
+        <div className="mx-auto max-w-7xl px-4 py-6 pt-[3rem] border-b border-gray-200">
             <div className="mb-6">
                 <div className="flex items-center justify-between mb-8 flex-wrap gap-2">
                     <h2 className="text-xl sm:text-2xl font-bold">What's on your mind?</h2>
@@ -74,7 +74,7 @@ const CategoryPage = ({ activeCategoryId, setActiveCategoryId }) => {
                 {/* Scrollable Categories */}
                 <div
                     ref={scrollRef}
-                    className="flex justify-center space-x-4 overflow-x-auto pb-2 px-4 sm:px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    className="flex justify-center gap-8 space-x-4 overflow-x-auto pb-2 px-4 sm:px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                 >
                     {categories?.map((category, index) => (
 
@@ -88,10 +88,10 @@ const CategoryPage = ({ activeCategoryId, setActiveCategoryId }) => {
                             <img
                                 src={category.image}
                                 alt={category.name}
-                                className={`w-14 h-14 sm:w-20 sm:h-20 object-cover rounded-full border shadow
+                                className={`w-14 h-14 sm:w-20 sm:h-20 object-cover shadow
                                 ${activeCategoryId === category.id ? "ring-8 ring-orange-500" : ""}`}
                             />
-                            <span className="mt-2 text-xs sm:text-sm">{category.name}</span>
+                            <span className="mt-2 text-xs font-semibold sm:text-sm">{category.name}</span>
                         </div>
                     ))}
                 </div>

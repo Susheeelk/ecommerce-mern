@@ -155,7 +155,7 @@ export const addReview = async (req, res) => {
 // Top Products
 export const getTopProducts = async (req, res) => {
     try {
-        const products = await Product.find({ isActive: true })
+        const products = await Product.find({ tags: "top product" })
             .sort({ discount: -1, averageRating: -1, createdAt: -1 })
             .limit(10)
             .populate("category", "name");
@@ -198,3 +198,15 @@ export const getTopCategories = async (req, res) => {
     }
 };
 
+export const getTopProduct = async (req, res) => {
+    try {
+        const products = await Product.find({ tags: "top brands" })
+            .sort({ discount: -1, averageRating: -1, createdAt: -1 })
+            .limit(10)
+            .populate("category", "name");
+
+        res.json({ success: true, products });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};

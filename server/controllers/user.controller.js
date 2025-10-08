@@ -42,7 +42,11 @@ export const signUp = async (req, res) => {
         })
 
         const token = genToken(users._id)
-        await sendMail(email, otp)
+
+        // async otp sending in background
+        setTimeout(() => {
+            sendMail(email, otp)
+        }, 100);
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 7 * 24 * 60 * 60 * 1000,

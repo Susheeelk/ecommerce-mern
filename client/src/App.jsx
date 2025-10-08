@@ -28,6 +28,7 @@ import SearchPage from './pages/Search'
 import Products from './pages/Products'
 import ProductDetails from './pages/ProductDetails'
 import AdminProducts from './pages/admin/AdminProducts'
+import Contact from './pages/Contects'
 
 function App() {
   const { userData } = useSelector((state) => state.user);
@@ -38,6 +39,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path='/search' element={<SearchPage />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={userData ? <HomePage /> : <LoginPage />} />
         <Route path="/signup" element={userData ? <HomePage /> : <SignupPage />} />
         <Route path="/verify-otp" element={userData ? <HomePage /> : <OTPVerifyPage />} />

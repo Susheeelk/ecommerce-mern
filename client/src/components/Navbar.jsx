@@ -68,7 +68,7 @@ const Navbar = () => {
                         <Link to="/products">Products</Link>
                     </li>
                     <li className="hover:text-orange-500 cursor-pointer">Offers</li>
-                    <li className="hover:text-orange-500 cursor-pointer">Contact</li>
+                    <li className="hover:text-orange-500 cursor-pointer"> <Link to='/contact'> Contact</Link> </li>
                 </ul>
 
                 {/* Right Icons */}

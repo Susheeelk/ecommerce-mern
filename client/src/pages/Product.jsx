@@ -5,16 +5,16 @@ import { FaShoppingCart, FaHeart } from "react-icons/fa";
 import { toast } from "react-toastify";
 
 import {
-    fetchProducts,
     fetchTopProducts,
     fetchTopCategories,
+    fetchTopBrands,
 } from "../feature/productSlice";
 import { addToCart } from "../feature/cartSlice";
 import { addToWishlist } from "../feature/wishlistSlice";
 
 const Product = () => {
     const dispatch = useDispatch();
-    const { products, topProducts, topCategories, loading, error } = useSelector(
+    const { topBrands, topProducts, topCategories, loading, error } = useSelector(
         (state) => state.product
     );
     const { cartItems } = useSelector((state) => state.cart);
@@ -22,7 +22,7 @@ const Product = () => {
     const [hoveredCard, setHoveredCard] = useState(null);
 
     useEffect(() => {
-        dispatch(fetchProducts());
+        dispatch(fetchTopBrands());
         dispatch(fetchTopProducts());
         dispatch(fetchTopCategories());
     }, [dispatch]);
@@ -123,9 +123,9 @@ const Product = () => {
 
             {/* All Products */}
             <section>
-                <h2 className="text-2xl font-bold mb-4">All Products</h2>
+                <h2 className="text-2xl font-bold mb-4">Top Brands Products</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                    {products?.map(renderProductCard)}
+                    {topBrands?.map(renderProductCard)}
                 </div>
             </section>
         </div>

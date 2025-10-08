@@ -8,6 +8,7 @@ const productSlice = createSlice({
         product: null,
         topProducts: [],
         topCategories: [],
+        topBrands: [],
         loading: false,
         error: null,
     },
@@ -25,6 +26,7 @@ const productSlice = createSlice({
             state.products = state.products.filter(p => p._id !== action.payload);
         },
         setTopProducts: (state, action) => { state.topProducts = action.payload; },
+        setTopBrands: (state, action) => { state.topBrands = action.payload; },
         setTopCategories: (state, action) => { state.topCategories = action.payload; },
     },
 });
@@ -32,7 +34,7 @@ const productSlice = createSlice({
 export const {
     setLoading, setError, setProducts, setProduct,
     addProduct, updateProduct, deleteProduct,
-    setTopProducts, setTopCategories
+    setTopProducts, setTopCategories, setTopBrands
 } = productSlice.actions;
 
 export default productSlice.reducer;
@@ -110,6 +112,15 @@ export const fetchTopProducts = () => async (dispatch) => {
     }
 };
 
+// fetch top brands
+export const fetchTopBrands = () => async (dispatch) => {
+    try {
+        const { data } = await axiosInstance.get("/product/top/brands");
+        dispatch(setTopBrands(data.products));
+    } catch (err) {
+        dispatch(setError(err.response?.data?.message || err.message));
+    }
+};
 export const fetchTopCategories = () => async (dispatch) => {
     try {
         const { data } = await axiosInstance.get("/product/top/categories");

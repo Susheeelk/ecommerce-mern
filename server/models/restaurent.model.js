@@ -20,7 +20,7 @@ const productSchema = new mongoose.Schema(
         images: [{ type: String, required: true }],
         category: { type: mongoose.Schema.Types.ObjectId, ref: "Category", required: true },
         stock: { type: Number, default: 0 },
-        tags: [{ type: String }],
+        tags: { type: String },
         reviews: [reviewSchema],
         averageRating: { type: Number, default: 0 },
         numReviews: { type: Number, default: 0 },
