@@ -18,9 +18,14 @@ app.use(cors({
     origin: "https://ecommerce-mern-kappa-rosy.vercel.app",
     credentials: true
 }))
+
+
 app.use(express.json())
 app.use(cookieParser())
 
+app.get('/', (req, res) => {
+    res.send("jai shree krisna....")
+})
 // define routr here
 app.use('/api/auth', userRouter)
 app.use('/api/category', catRoute)
