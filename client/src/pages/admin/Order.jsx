@@ -13,7 +13,9 @@ const AdminOrdersPage = () => {
     const fetchOrders = async () => {
         try {
             setLoading(true);
-            const res = await axiosInstance.get("/orders/all");
+            const res = await axiosInstance.get("/orders/all", {
+                withCredentials: true
+            });
             setOrders(res?.data.data || []);
         } catch (err) {
             toast.error(err.response?.data?.message || "Failed to fetch orders");
