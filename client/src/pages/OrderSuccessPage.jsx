@@ -30,7 +30,7 @@ const OrderSuccessPage = () => {
                 }
             } else {
                 // ✅ COD case: cart clear yahi kar do
-                dispatch(clearCart());
+                dispatch(clearCart(userData._id));
                 toast.success("Order placed successfully with COD.");
             }
         };
