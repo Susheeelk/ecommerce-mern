@@ -74,8 +74,23 @@ const CategoryPage = ({ activeCategoryId, setActiveCategoryId }) => {
                 {/* Scrollable Categories */}
                 <div
                     ref={scrollRef}
-                    className="flex justify-center gap-8 space-x-4 overflow-x-auto pb-2 px-4 sm:px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    className="flex justify-center md:gap-8 space-x-4 overflow-x-auto pb-2 px-2 sm:px-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                 >
+                    {/* ✅ All Button */}
+                    <div
+                        onClick={() => setActiveCategoryId(null)}
+                        className={`flex flex-col items-center min-w-[70px] sm:min-w-[90px] cursor-pointer
+                        ${activeCategoryId === null ? "text-orange-500 font-semibold" : "hover:text-orange-500"}`}
+                    >
+                        <div
+                            className={`w-14 h-14 sm:w-20 sm:h-20 flex items-center justify-center rounded-full shadow ${activeCategoryId === null ? "ring-4 ring-orange-500" : "bg-gray-100"}`}
+                        >
+                            <span className="text-sm font-bold">All</span>
+                        </div>
+                        <span className="mt-2 text-xs font-semibold sm:text-sm">All</span>
+                    </div>
+
+
                     {categories?.map((category, index) => (
 
                         <div

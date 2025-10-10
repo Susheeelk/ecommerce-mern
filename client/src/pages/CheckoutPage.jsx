@@ -17,7 +17,7 @@ const CheckoutPage = () => {
 
     // ✅ Calculate total
     const totalAmount = cartItems.reduce(
-        (acc, item) => acc + item.quantity * item.product.price,
+        (acc, item) => acc + item.quantity * item.product.finalPrice,
         0
     );
 
@@ -45,9 +45,9 @@ const CheckoutPage = () => {
                 items: cartItems.map((item) => ({
                     product: item.product._id,
                     quantity: item.quantity,
-                    price: item.product.finalPrice,
+                    price: item.product.price,
                     discount: 0,
-                    finalPrice: item.product.price, // same as price for now
+                    finalPrice: item.product.finalPrice, // same as price for now
                 })),
                 address: selectedAddressId,
                 paymentMethod: selectedPayment,
@@ -134,7 +134,7 @@ const CheckoutPage = () => {
                             <span>
                                 {item.product.name} × {item.quantity}
                             </span>
-                            <span>₹{item.product.price * item.quantity}</span>
+                            <span>₹{item.product.finalPrice * item.quantity}</span>
                         </li>
                     ))}
                 </ul>

@@ -15,6 +15,7 @@ const ProductDetails = () => {
     const { id } = useParams();
     const dispatch = useDispatch();
     const { product, loading, error } = useSelector((state) => state.product);
+    const user = useSelector((state) => state.user.userData);
 
     const [quantity, setQuantity] = useState(1);
     const [review, setReview] = useState({ rating: null, comment: "" });
@@ -30,6 +31,7 @@ const ProductDetails = () => {
         const fetchData = async () => {
             try {
                 const res = await dispatch(fetchProductById(id));
+
                 // in your slice, fetchProductById should return data
                 if (res?.related) setRelated(res.related);
                 if (res?.images?.length > 0) {
@@ -46,18 +48,26 @@ const ProductDetails = () => {
 
     // Add to cart
     const handleAddToCart = () => {
+        if (!user) {
+            toast.error("Please login to add items to your cart");
+            return;
+        }
         if (!quantity || quantity < 1) {
             toast.error("Please select a valid quantity");
             return;
         }
-        dispatch(addToCart({ product, quantity })); // ✅ Pass quantity
+        dispatch(addToCart({ product, quantity: 1, userId: user._id }));
         toast.success(`Added to cart!`);
-        console.log(product, quantity);
+
     };
 
     // Add to wishlist
     const handleAddToWishlist = () => {
-        dispatch(addToWishlist(product));
+        if (!user) {
+            toast.error("Please login to add items to your cart");
+            return;
+        }
+        dispatch(addToWishlist({ product, userId: user._id }));
         toast.success("Added to wishlist!");
     };
 
@@ -76,7 +86,7 @@ const ProductDetails = () => {
             }
         } catch (err) {
             console.error(err);
-            toast.error("Failed to add review");
+            toast.error(err.response?.data?.message || "Error in add review.");
         }
     };
 
@@ -106,7 +116,7 @@ const ProductDetails = () => {
                         <img
                             src={selectedImage || product.images[0]}
                             alt={product.name}
-                            className="w-full h-96 object-cover"
+                            className="w-full h-100 object-fit"
                         />
                     </div>
                     <div className="flex gap-3 mt-4">
@@ -159,7 +169,7 @@ const ProductDetails = () => {
                     </p>
                     <p>
                         <span className="font-semibold">Tags:</span>{" "}
-                        {product.tags?.join(", ")}
+                        {product?.tags}
                     </p>
 
                     <div className="flex items-center gap-2">

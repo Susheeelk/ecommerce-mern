@@ -8,26 +8,31 @@ import { toast } from "react-toastify";
 const CartDrawer = ({ isOpen, onClose }) => {
     const dispatch = useDispatch();
     const { cartItems } = useSelector((state) => state.cart);
+    const { userData } = useSelector((state) => state.user);
+
+
+    // Only show cart items for logged-in user
+    const userCartItems = cartItems.filter((i) => i.userId === userData?._id);
 
 
     const handleRemove = (id) => {
         const item = cartItems.find((i) => i.product._id === id);
-        dispatch(removeFromCart(id));
+        dispatch(removeFromCart({ productId: id, userId: userData._id }));
         if (item) toast.error(`${item.product.name} removed from cart`);
     };
 
     const handleClear = () => {
         if (cartItems.length === 0) return;
-        dispatch(clearCart());
+        dispatch(clearCart(userData._id))
         toast.warn("Cart cleared");
     };
 
     const handleIncrease = (id) => {
-        dispatch(increaseQty(id));
+        dispatch(increaseQty({ productId: id, userId: userData._id }));
     };
 
     const handleDecrease = (id) => {
-        dispatch(decreaseQty(id));
+        dispatch(decreaseQty({ productId: id, userId: userData._id }));
     };
 
     const total = cartItems.reduce(
@@ -57,10 +62,10 @@ const CartDrawer = ({ isOpen, onClose }) => {
                 </div>
 
                 <div className="p-4 space-y-4 overflow-y-auto h-[calc(100%-8rem)]">
-                    {cartItems.length === 0 ? (
+                    {userCartItems.length === 0 ? (
                         <p className="text-red-500">Your cart is empty.</p>
                     ) : (
-                        cartItems.map((item) => (
+                        userCartItems.map((item) => (
                             <div key={item.product._id} className="flex items-center justify-between gap-3">
                                 <img
                                     src={item.product.images[0]}

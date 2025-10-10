@@ -1,9 +1,14 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { FiTrash2 } from "react-icons/fi";
-import { removeFromCart, increaseQty, decreaseQty, clearCart } from "../feature/cartSlice";
-import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import {
+    removeFromCart,
+    increaseQty,
+    decreaseQty,
+    clearCart,
+} from "../feature/cartSlice";
 
 const CartPage = () => {
     const dispatch = useDispatch();
@@ -11,23 +16,34 @@ const CartPage = () => {
     const { cartItems } = useSelector((state) => state.cart);
     const { userData } = useSelector((state) => state.user);
 
+    if (!userData) {
+        return (
+            <div className="min-h-screen pt-24 px-4 text-center text-red-500">
+                Please login to see your cart.
+            </div>
+        );
+    }
+
+    // Filter cart items for logged-in user only
+    const userCartItems = cartItems.filter((i) => i.userId === userData._id);
+
     const handleQuantityChange = (id, type) => {
-        if (type === "inc") dispatch(increaseQty(id));
-        else dispatch(decreaseQty(id));
+        if (type === "inc") dispatch(increaseQty({ productId: id, userId: userData._id }));
+        else dispatch(decreaseQty({ productId: id, userId: userData._id }));
     };
 
     const handleRemove = (id) => {
-        const item = cartItems.find((i) => i.product._id === id);
-        dispatch(removeFromCart(id));
+        const item = userCartItems.find((i) => i.product._id === id);
+        dispatch(removeFromCart({ productId: id, userId: userData._id }));
         if (item) toast.error(`${item.product.name} removed from cart`);
     };
 
     const handleClear = () => {
-        dispatch(clearCart());
+        dispatch(clearCart(userData._id));
         toast.warn("Cart cleared");
     };
 
-    const total = cartItems.reduce(
+    const total = userCartItems.reduce(
         (sum, item) => sum + item.product.finalPrice * item.quantity,
         0
     );
@@ -36,14 +52,17 @@ const CartPage = () => {
         <div className="min-h-screen pt-24 px-4 sm:px-6 lg:px-16 bg-gray-50">
             <h1 className="text-2xl font-bold mb-6">Your Cart</h1>
 
-            {cartItems.length === 0 ? (
+            {userCartItems.length === 0 ? (
                 <p className="text-red-600">Your cart is empty.</p>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Cart Items */}
                     <div className="lg:col-span-2 space-y-4">
-                        {cartItems.map((item) => (
-                            <div key={item.product._id} className="flex flex-col sm:flex-row items-center bg-white rounded-lg shadow p-4 gap-4">
+                        {userCartItems.map((item) => (
+                            <div
+                                key={item.product._id}
+                                className="flex flex-col sm:flex-row items-center bg-white rounded-lg shadow p-4 gap-4"
+                            >
                                 <img
                                     src={item.product.images[0]}
                                     alt={item.product.name}
@@ -88,37 +107,28 @@ const CartPage = () => {
                         <h2 className="text-lg font-semibold mb-4">Order Summary</h2>
                         <div className="flex justify-between text-gray-600 mb-2">
                             <span>Items:</span>
-                            <span>{cartItems.length}</span>
+                            <span>{userCartItems.length}</span>
                         </div>
                         <div className="flex justify-between text-gray-600 mb-4">
                             <span>Total:</span>
                             <span className="font-bold text-orange-500">₹{total}</span>
                         </div>
 
-                        {userData ? (
-                            <button
-                                onClick={() => navigate("/checkout")}
-                                className={`w-full py-2 rounded-md text-white ${cartItems.length === 0
-                                        ? "bg-gray-400 cursor-not-allowed"
-                                        : "bg-orange-500 hover:bg-orange-600"
-                                    }`}
-                                disabled={cartItems.length === 0}
-                            >
-                                Proceed to Checkout
-                            </button>
-                        ) : (
-                            <button
-                                className="w-full mt-3 bg-red-200 text-gray-700 py-2 rounded-md cursor-not-allowed"
-                                disabled
-                            >
-                                Please Login
-                            </button>
-                        )}
+                        <button
+                            onClick={() => navigate("/checkout")}
+                            className={`w-full py-2 rounded-md text-white ${userCartItems.length === 0
+                                ? "bg-gray-400 cursor-not-allowed"
+                                : "bg-orange-500 hover:bg-orange-600"
+                                }`}
+                            disabled={userCartItems.length === 0}
+                        >
+                            Proceed to Checkout
+                        </button>
 
                         <button
                             onClick={handleClear}
                             className="w-full mt-3 bg-gray-200 text-gray-700 py-2 rounded-md hover:bg-gray-300 transition"
-                            disabled={cartItems.length === 0}
+                            disabled={userCartItems.length === 0}
                         >
                             Clear Cart
                         </button>

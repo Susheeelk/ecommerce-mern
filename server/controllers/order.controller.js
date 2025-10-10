@@ -26,7 +26,7 @@ export const createOrder = async (req, res) => {
             }
 
             const price = product.price;
-            const discount = Product.discount || 0; // %
+            const discount = product.discount || 0; // %
             const finalPrice = Math.round(price - (price * discount) / 100);
 
             subTotal += finalPrice * item.quantity;

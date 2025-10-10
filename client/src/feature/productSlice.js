@@ -60,6 +60,7 @@ export const fetchProductById = (id) => async (dispatch) => {
         dispatch(setLoading(true));
         const { data } = await axiosInstance.get(`/product/${id}`);
         dispatch(setProduct(data.product));
+        return data
     } catch (err) {
         dispatch(setError(err.response?.data?.message || err.message));
     } finally {

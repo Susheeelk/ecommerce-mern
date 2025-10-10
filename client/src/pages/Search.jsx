@@ -1,21 +1,29 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProducts } from "../feature/productSlice";
 
 const SearchPage = () => {
-    const { restaurants } = useSelector((state) => state.restaurant);
+    const dispatch = useDispatch()
+    const { products, loading } = useSelector((state) => state.product);
 
-    // URL से query निकालना
+    useEffect(() => {
+        if (!products || products.length === 0) {
+            dispatch(fetchProducts());
+        }
+    }, [dispatch, products]);
+
+    // 🔍 URL se search query nikalna
     const { search } = useLocation();
-    const query = new URLSearchParams(search).get("q") || "";
+    const query = new URLSearchParams(search).get("q")?.toLowerCase() || "";
 
-    // Filter restaurants by query
-    const filtered = restaurants.filter(
-        (r) =>
-            r.name.toLowerCase().includes(query.toLowerCase()) ||
-            r.categories?.some((c) =>
-                c.name.toLowerCase().includes(query.toLowerCase())
-            )
+    // 🔎 Filter products by name, description, brand, category
+    const filtered = products.filter(
+        (p) =>
+            p.name?.toLowerCase().includes(query) ||
+            p.description?.toLowerCase().includes(query) ||
+            p.brand?.toLowerCase().includes(query) ||
+            p.category?.name?.toLowerCase().includes(query)
     );
 
     return (
@@ -24,31 +32,40 @@ const SearchPage = () => {
                 Search Results for "{query}"
             </h1>
 
-            {filtered.length > 0 ? (
+            {loading ? (
+                <p className="text-gray-500">Loading products...</p>
+            ) : filtered.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                    {filtered.map((restaurant) => (
+                    {filtered.map((product) => (
                         <Link
-                            key={restaurant._id}
-                            to={`/restaurant/${restaurant._id}`}
+                            key={product._id}
+                            to={`/products/${product._id}`}
                             className="bg-white rounded-lg shadow hover:shadow-lg transition"
                         >
                             <img
-                                src={restaurant.image}
-                                alt={restaurant.name}
-                                className="w-full h-40 object-cover rounded-t-lg"
+                                src={product.images?.[0] || "/placeholder.jpg"}
+                                alt={product.name}
+                                className="w-full h-48 object-cover rounded-t-lg"
                             />
-                            <div className="p-3">
-                                <h3 className="text-lg font-semibold">{restaurant.name}</h3>
-                                <p className="text-sm text-gray-500">
-                                    {restaurant.categories?.map((c) => c.name).join(", ")}
+                            <div className="p-4">
+                                <h3 className="text-lg font-semibold line-clamp-1">
+                                    {product.name}
+                                </h3>
+                                <p className="text-sm text-gray-500 line-clamp-2">
+                                    {product.description}
                                 </p>
-                                <p className="text-sm text-gray-600">{restaurant.address}</p>
+                                <div className="flex justify-between items-center mt-3">
+                                    <p className="text-lg font-bold text-green-600">
+                                        ₹{product.price}
+                                    </p>
+                                    <p className="text-sm text-gray-400">{product.brand}</p>
+                                </div>
                             </div>
                         </Link>
                     ))}
                 </div>
             ) : (
-                <p className="text-gray-500">No restaurants found.</p>
+                <p className="text-gray-500">No products found.</p>
             )}
         </div>
     );

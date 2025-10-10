@@ -19,10 +19,13 @@ const Navbar = () => {
 
     // ✅ Redux user data
     const user = useSelector((state) => state.user.userData);
-
     // ✅ Redux cart data
     const { cartItems } = useSelector((state) => state.cart);
-    const cartCount = cartItems?.reduce((acc, item) => acc + item.quantity, 0);
+
+    const userCartItems = user
+        ? cartItems.filter((item) => item.userId === user._id)
+        : [];
+    const cartCount = userCartItems?.reduce((acc, item) => acc + item.quantity, 0);
 
 
 

@@ -26,7 +26,7 @@ export const addProduct = async (req, res) => {
             discount: Number(discount || 0),
             finalPrice: Number(price) - (Number(price) * Number(discount || 0)) / 100,
             category,
-            tags: tags ? (Array.isArray(tags) ? tags : [tags]) : [],
+            tags: tags,
             stock: Number(stock || 0),
             brand: brand || "",
             images,
